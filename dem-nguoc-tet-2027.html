@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đếm ngược Tết Đinh Mùi 2027</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#a32c41,#430a18 65%,#290711);color:#fff2df;font:16px system-ui,sans-serif}
+main{width:min(1060px,100%);padding:48px 20px;text-align:center}
+h1{font:700 clamp(2.5rem,7vw,5.5rem)/1.05 Georgia,serif;margin:16px 0 36px;color:#ffe1a7;text-wrap:balance}
+.year{letter-spacing:.26em;color:#ffcc79;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+section{background:#601325;border:1px solid #be855a;border-radius:22px;padding:25px 16px}
+section:first-child{background:#791a2d}
+h2{margin:0;font-size:1.25rem}
+.date,footer{color:#eac8b3}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:22px 0 12px}
+.clock span{padding:10px 0;border-radius:10px;background:#350912;color:#ffdf9f;font-size:.82rem}
+b{display:block;font-size:clamp(1.45rem,4vw,2.8rem);font-variant-numeric:tabular-nums;line-height:1.2}
+.status{min-height:1.5em;margin:0;color:#ffe1a7}
+footer{margin-top:28px;font-size:.875rem}
+@media(max-width:680px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<div class="year">ĐINH MÙI 2027</div>
+<h1>Đếm ngược đến Tết</h1>
+<div class="cards">
+<section id="tet">
+<h2>Mùng 1 Tết Nguyên Đán</h2>
+<p class="date">00:00 · Thứ Bảy, 06/02/2027</p>
+<div class="clock"><span><b>–</b>Ngày</span><span><b>–</b>Giờ</span><span><b>–</b>Phút</span><span><b>–</b>Giây</span></div>
+<p class="status"></p>
+</section>
+<section id="early">
+<h2>Mốc trước Tết 15 ngày</h2>
+<p class="date">00:00 · Thứ Sáu, 22/01/2027</p>
+<div class="clock"><span><b>–</b>Ngày</span><span><b>–</b>Giờ</span><span><b>–</b>Phút</span><span><b>–</b>Giây</span></div>
+<p class="status"></p>
+</section>
+</div>
+<footer>Giờ Việt Nam (UTC+7) · Tự cập nhật mỗi giây</footer>
+<noscript>Bật JavaScript để xem đồng hồ đếm ngược.</noscript>
+</main>
+<script>
+const tet = Date.parse('2027-02-06T00:00:00+07:00');
+const early = tet - 15 * 86400000;
+const clocks = [
+  { id: 'tet', target: tet, message: 'Chúc mừng năm mới!' },
+  { id: 'early', target: early, message: 'Đã tới mốc trước Tết 15 ngày!' }
+].map(clock => {
+  const section = document.getElementById(clock.id);
+  return { ...clock, digits: section.querySelectorAll('b'), status: section.querySelector('.status') };
+});
+
+function render(now = Date.now()) {
+  for (const { target, digits, message, status } of clocks) {
+    const seconds = Math.max(0, Math.ceil((target - now) / 1000));
+    const values = [
+      Math.floor(seconds / 86400),
+      Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60,
+      seconds % 60
+    ];
+    values.forEach((value, index) => {
+      digits[index].textContent = String(value).padStart(2, '0');
+    });
+    status.textContent = now >= target ? message : '';
+  }
+}
+
+render();
+setInterval(render, 250);
+</script>
+</body>
+</html>
